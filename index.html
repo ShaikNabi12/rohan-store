@@ -4,61 +4,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROHAN STORE</title>
+<title>ROHAN STORE | متجر روهان</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#0b1020;color:white}
-header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#101d46,#35206b)}
-.logo{font-size:35px;font-weight:bold;color:#66b7ff}
-header p{color:#ddd}
-h2{text-align:center}
-.container{max-width:950px;margin:auto;padding:20px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#18233b;border:1px solid #344766;border-radius:15px;padding:20px;text-align:center}
-.card h3{margin:10px 0}
-.card button{background:#1677ee;color:white;border:0;padding:12px 22px;border-radius:9px;font-size:16px}
-.pay{background:#18233b;padding:20px;border-radius:15px;margin-top:25px;text-align:center}
-.pay span{display:inline-block;background:#263653;padding:12px;margin:5px;border-radius:8px}
+body{
+ margin:0;font-family:Arial,sans-serif;color:white;
+ background:#080e1d;
+}
+header{
+ text-align:center;padding:35px 15px;
+ background:linear-gradient(135deg,#102c28,#101d46,#35206b);
+ border-bottom:3px solid #d62828;
+}
+.logo{font-size:36px;font-weight:bold;color:#75bdff}
+header p{color:#eee}
+.hero{font-size:48px;margin:15px}
+.container{max-width:950px;margin:auto;padding:18px}
+h2{text-align:center;margin:28px 0 18px}
+.products{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:14px
+}
+.card{
+ background:linear-gradient(145deg,#192844,#101b32);
+ border:1px solid #344766;border-radius:17px;
+ padding:18px;text-align:center;
+ box-shadow:0 5px 18px #0005;
+}
+.picture{
+ height:100px;width:100px;margin:auto;
+ display:flex;align-items:center;justify-content:center;
+ font-size:55px;border-radius:20px;
+ background:linear-gradient(135deg,#273d66,#44275e);
+}
+.card h3{font-size:17px}
+button{
+ background:#1677ee;color:white;border:0;
+ padding:12px 20px;border-radius:10px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+.pay{
+ background:#192844;padding:20px;
+ border-radius:15px;margin-top:25px;text-align:center
+}
+.pay span{
+ display:inline-block;background:#263653;
+ padding:12px;margin:5px;border-radius:8px
+}
 footer{text-align:center;padding:25px;color:#aaa}
-@media(max-width:450px){.products{grid-template-columns:1fr}}
+.note{text-align:center;color:#bbb;font-size:13px}
+@media(max-width:450px){
+ .products{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">ROHAN STORE</div>
-<p>متجرك الموثوق للشحن الإلكتروني</p>
-<h2>أهلاً بك في متجر روهان</h2>
-<p>شحن الألعاب وبرامج الدردشة بسهولة</p>
+<div class="hero">🇸🇾</div>
+<h2>أهلاً بكم في متجر روهان</h2>
+<p>متجرك للشحن الإلكتروني والألعاب وبرامج الدردشة</p>
+<p>بإدارة ROHAN</p>
 </header>
+
 <div class="container">
+
 <h2>🎮 الألعاب الإلكترونية</h2>
 <div class="products">
-<div class="card"><h3>PUBG MOBILE</h3><button onclick="order('PUBG MOBILE')">اشحن الآن</button></div>
-<div class="card"><h3>FREE FIRE</h3><button onclick="order('FREE FIRE')">اشحن الآن</button></div>
-<div class="card"><h3>ROBLOX</h3><button onclick="order('ROBLOX')">اشحن الآن</button></div>
-<div class="card"><h3>Mobile Legends</h3><button onclick="order('Mobile Legends')">اشحن الآن</button></div>
+
+<div class="card">
+<div class="picture">🎯</div>
+<h3>PUBG MOBILE</h3>
+<button onclick="order('PUBG MOBILE')">اشحن الآن</button>
 </div>
-<h2>💬 برامج الدردشة والبث</h2>
+
+<div class="card">
+<div class="picture">🔥</div>
+<h3>FREE FIRE</h3>
+<button onclick="order('FREE FIRE')">اشحن الآن</button>
+</div>
+
+<div class="card">
+<div class="picture">🎮</div>
+<h3>ROBLOX</h3>
+<button onclick="order('ROBLOX')">اشحن الآن</button>
+</div>
+
+<div class="card">
+<div class="picture">⚔️</div>
+<h3>MOBILE LEGENDS</h3>
+<button onclick="order('Mobile Legends')">اشحن الآن</button>
+</div>
+
+</div>
+
+<h2>💬 برامج الدردشة والبث المباشر</h2>
 <div class="products">
-<div class="card"><h3>Poppo Live</h3><button onclick="order('Poppo Live')">اشحن الآن</button></div>
-<div class="card"><h3>Taka Live</h3><button onclick="order('Taka Live')">اشحن الآن</button></div>
-<div class="card"><h3>TikTok</h3><button onclick="order('TikTok')">اشحن الآن</button></div>
-<div class="card"><h3>Bigo Live</h3><button onclick="order('Bigo Live')">اشحن الآن</button></div>
+
+<div class="card">
+<div class="picture">💎</div>
+<h3>POPPO LIVE</h3>
+<button onclick="order('Poppo Live')">اشحن الآن</button>
 </div>
+
+<div class="card">
+<div class="picture">🎤</div>
+<h3>TAKA LIVE</h3>
+<button onclick="order('Taka Live')">اشحن الآن</button>
+</div>
+
+<div class="card">
+<div class="picture">🎵</div>
+<h3>TIKTOK</h3>
+<button onclick="order('TikTok')">اشحن الآن</button>
+</div>
+
+<div class="card">
+<div class="picture">📹</div>
+<h3>BIGO LIVE</h3>
+<button onclick="order('Bigo Live')">اشحن الآن</button>
+</div>
+
+</div>
+
 <div class="pay">
 <h2>💳 طرق الدفع</h2>
 <span>شام كاش</span>
-<span>Visa</span>
+<span>VISA</span>
 <span>Apple Pay</span>
 <span>Google Pay</span>
-<p>الدفع الآمن قيد التجهيز</p>
+<p>يتم تأكيد وسيلة الدفع قبل إتمام الطلب</p>
 </div>
+
+<p class="note">جميع الطلبات تخضع لتأكيد إدارة المتجر.</p>
 </div>
-<footer>© 2026 ROHAN STORE | بإدارة ROHAN</footer>
+
+<footer>
+© 2026 ROHAN STORE | بإدارة ROHAN 🇸🇾
+</footer>
+
 <script>
 function order(product){
-alert("اخترت خدمة "+product+"، سيتم تجهيز نظام الطلبات قريباً.");
+ const id=prompt("أدخل ID الحساب أو اللاعب:");
+ if(!id || !id.trim()) return;
+
+ const pack=prompt("اكتب اسم أو كمية باقة الشحن المطلوبة:");
+ if(!pack || !pack.trim()) return;
+
+ const payment=prompt(
+ "اختر طريقة الدفع:\nشام كاش\nVisa\nApple Pay\nGoogle Pay"
+ );
+ if(!payment || !payment.trim()) return;
+
+ const message=
+ "طلب جديد من ROHAN STORE\n"+
+ "الخدمة: "+product+"\n"+
+ "ID الحساب: "+id+"\n"+
+ "الباقة: "+pack+"\n"+
+ "طريقة الدفع: "+payment+"\n"+
+ "يرجى تأكيد الطلب.";
+
+ const url="https://wa.me/4797283304?text="+
+ encodeURIComponent(message);
+
+ window.open(url,"_blank");
 }
 </script>
+
 </body>
 </html>
