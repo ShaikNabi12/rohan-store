@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROHAN STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0b1020;color:white}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#101d46,#35206b)}
+.logo{font-size:35px;font-weight:bold;color:#66b7ff}
+header p{color:#ddd}
+h2{text-align:center}
+.container{max-width:950px;margin:auto;padding:20px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#18233b;border:1px solid #344766;border-radius:15px;padding:20px;text-align:center}
+.card h3{margin:10px 0}
+.card button{background:#1677ee;color:white;border:0;padding:12px 22px;border-radius:9px;font-size:16px}
+.pay{background:#18233b;padding:20px;border-radius:15px;margin-top:25px;text-align:center}
+.pay span{display:inline-block;background:#263653;padding:12px;margin:5px;border-radius:8px}
+footer{text-align:center;padding:25px;color:#aaa}
+@media(max-width:450px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ROHAN STORE</div>
+<p>متجرك الموثوق للشحن الإلكتروني</p>
+<h2>أهلاً بك في متجر روهان</h2>
+<p>شحن الألعاب وبرامج الدردشة بسهولة</p>
+</header>
+<div class="container">
+<h2>🎮 الألعاب الإلكترونية</h2>
+<div class="products">
+<div class="card"><h3>PUBG MOBILE</h3><button onclick="order('PUBG MOBILE')">اشحن الآن</button></div>
+<div class="card"><h3>FREE FIRE</h3><button onclick="order('FREE FIRE')">اشحن الآن</button></div>
+<div class="card"><h3>ROBLOX</h3><button onclick="order('ROBLOX')">اشحن الآن</button></div>
+<div class="card"><h3>Mobile Legends</h3><button onclick="order('Mobile Legends')">اشحن الآن</button></div>
+</div>
+<h2>💬 برامج الدردشة والبث</h2>
+<div class="products">
+<div class="card"><h3>Poppo Live</h3><button onclick="order('Poppo Live')">اشحن الآن</button></div>
+<div class="card"><h3>Taka Live</h3><button onclick="order('Taka Live')">اشحن الآن</button></div>
+<div class="card"><h3>TikTok</h3><button onclick="order('TikTok')">اشحن الآن</button></div>
+<div class="card"><h3>Bigo Live</h3><button onclick="order('Bigo Live')">اشحن الآن</button></div>
+</div>
+<div class="pay">
+<h2>💳 طرق الدفع</h2>
+<span>شام كاش</span>
+<span>Visa</span>
+<span>Apple Pay</span>
+<span>Google Pay</span>
+<p>الدفع الآمن قيد التجهيز</p>
+</div>
+</div>
+<footer>© 2026 ROHAN STORE | بإدارة ROHAN</footer>
+<script>
+function order(product){
+alert("اخترت خدمة "+product+"، سيتم تجهيز نظام الطلبات قريباً.");
+}
+</script>
+</body>
+</html>
