@@ -15,12 +15,12 @@ body{
 }
 header{
  background:linear-gradient(120deg,#101e3a,#20205b,#101b32);
- padding:25px 15px 20px;text-align:center;
+ padding:25px 15px;text-align:center;
  border-bottom:3px solid #1677ee
 }
 .logo{font-size:32px;font-weight:900;color:#70baff;letter-spacing:2px}
 .subtitle{color:#c5d4ec}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
 button{
  border:0;border-radius:10px;padding:12px 19px;
  background:#1677ee;color:white;font-weight:bold;
@@ -34,44 +34,37 @@ button:hover{filter:brightness(1.15)}
 h2{text-align:center}
 .hero{
  min-height:260px;border-radius:20px;
- background:linear-gradient(90deg,rgba(5,12,30,.92),rgba(5,12,30,.35)),
- url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400') center/cover;
+ background:linear-gradient(120deg,#101e3a,#20205b);
  display:flex;flex-direction:column;justify-content:center;
  padding:30px;margin:10px 0 25px
 }
-.hero h1{font-size:34px;margin:0 0 8px}
-.hero p{color:#d9e5fa}
-.section-title{margin:30px 0 18px}
-.grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px
-}
+.hero h1{font-size:32px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .card{
- background:#14213a;border:1px solid #304566;
- border-radius:17px;overflow:hidden;text-align:center;
- transition:.2s
+ background:#16223b;border:1px solid #344766;
+ border-radius:18px;overflow:hidden;text-align:center;
+ padding:15px;transition:.2s
 }
-.card:hover{transform:translateY(-4px);border-color:#388cff}
+.card:hover{transform:translateY(-3px);border-color:#438bff}
 .product-img{
- width:100%;height:165px;object-fit:cover;
- background:#263653;display:block
+ width:145px;height:145px;object-fit:contain;
+ background:#fff;border-radius:25px;
+ padding:7px;margin:12px auto;display:block
 }
-.card-content{padding:15px}
-.card h3{font-size:18px;margin:8px 0}
+.card h3{font-size:19px;margin:8px 0}
 .muted{color:#aebdd4;font-size:14px}
-.price{color:#70baff;font-weight:bold}
-.card button{width:100%;margin-top:10px}
+.card button{width:100%;margin-top:10px;padding:14px}
 .info{
  background:linear-gradient(135deg,#152a49,#19214a);
  border:1px solid #344c70;border-radius:16px;
- padding:22px;text-align:center;margin-top:25px
+ padding:20px;text-align:center;margin-top:22px
 }
 .package{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;flex-wrap:wrap;padding:15px;
  background:#14213a;border:1px solid #304566;
- border-radius:12px;margin:12px 0
+ border-radius:13px;padding:17px;margin:12px 0
 }
-.package button{min-width:115px}
+.package button{width:100%;margin-top:12px}
+.price{color:#70baff;font-weight:bold}
 input,select{
  width:100%;padding:14px;margin:8px 0;
  border:1px solid #405579;border-radius:10px;
@@ -79,27 +72,24 @@ input,select{
 }
 .back{background:#344766;margin-bottom:15px}
 .small{font-size:12px;color:#9eacc3}
-.pay-methods{
- display:grid;grid-template-columns:repeat(2,1fr);gap:12px
-}
+.pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .pay-method{
  background:#172744;border:1px solid #344766;
  border-radius:12px;padding:20px;text-align:center
 }
-.pay-method strong{display:block;margin-top:8px}
 footer{
  text-align:center;padding:30px 15px;
  margin-top:35px;background:#0e1729;color:#9eacc3
 }
-a{color:#70baff}
 .search{margin:15px 0}
+.preview{line-height:2}
 @media(max-width:700px){
- .grid{grid-template-columns:repeat(2,1fr);gap:10px}
- .product-img{height:125px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-img{width:115px;height:115px}
  .hero h1{font-size:26px}
  .container{padding:13px}
 }
-@media(max-width:400px){
+@media(max-width:370px){
  .grid{grid-template-columns:1fr}
 }
 </style>
@@ -122,69 +112,46 @@ a{color:#70baff}
 <main class="container">
 
 <section id="home" class="page active">
-
  <div class="hero">
   <h1>مرحباً بك في ROHAN STORE</h1>
-  <p>عالم الشحن الإلكتروني بين يديك</p>
-  <div>
-   <button onclick="showPage('games')">اكتشف الألعاب</button>
-   <button onclick="showPage('apps')">اكتشف التطبيقات</button>
-  </div>
+  <p>كل خدمات الشحن الإلكتروني في مكان واحد.</p>
+  <button onclick="showPage('games')">اكتشف الألعاب</button>
+  <button onclick="showPage('apps')">اكتشف التطبيقات</button>
  </div>
-
- <h2 class="section-title">استكشف أقسام المتجر</h2>
 
  <div class="grid">
   <div class="card">
-   <img class="product-img"
-   src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"
-   alt="ألعاب إلكترونية">
-   <div class="card-content">
-    <h3>الألعاب الإلكترونية</h3>
-    <button onclick="showPage('games')">تصفح الألعاب</button>
-   </div>
+   <h3>🎮 الألعاب</h3>
+   <p class="muted">شحن ألعابك المفضلة</p>
+   <button onclick="showPage('games')">تصفح الألعاب</button>
   </div>
-
   <div class="card">
-   <img class="product-img"
-   src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
-   alt="تطبيقات الهاتف">
-   <div class="card-content">
-    <h3>التطبيقات والبث</h3>
-    <button onclick="showPage('apps')">تصفح التطبيقات</button>
-   </div>
-  </div>
-
-  <div class="card">
-   <img class="product-img"
-   src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"
-   alt="الدفع الإلكتروني">
-   <div class="card-content">
-    <h3>الدفع الإلكتروني</h3>
-    <button onclick="showPage('payment')">طرق الدفع</button>
-   </div>
+   <h3>📱 التطبيقات</h3>
+   <p class="muted">شحن التطبيقات والبث المباشر</p>
+   <button onclick="showPage('apps')">تصفح التطبيقات</button>
   </div>
  </div>
 
  <div class="info">
   <h2>أسعار الصرف</h2>
   <h3 id="rateStatus">جارٍ تحميل سعر الصرف...</h3>
-  <p class="small">السعر المعروض استرشادي ويتغير حسب السوق.</p>
+  <p class="small">السعر استرشادي وقد يتغير حسب السوق.</p>
  </div>
-
 </section>
 
 <section id="games" class="page">
  <button class="back" onclick="showPage('home')">← الرئيسية</button>
- <h2>الألعاب الإلكترونية 🎮</h2>
- <input class="search" placeholder="ابحث عن لعبة..." oninput="filterProducts('gamesList',this.value)">
+ <h2>🎮 الألعاب الإلكترونية</h2>
+ <input class="search" placeholder="ابحث عن لعبة..."
+ oninput="filterProducts('gamesList',this.value)">
  <div class="grid" id="gamesList"></div>
 </section>
 
 <section id="apps" class="page">
  <button class="back" onclick="showPage('home')">← الرئيسية</button>
  <h2>التطبيقات والبث المباشر</h2>
- <input class="search" placeholder="ابحث عن تطبيق..." oninput="filterProducts('appsList',this.value)">
+ <input class="search" placeholder="ابحث عن تطبيق..."
+ oninput="filterProducts('appsList',this.value)">
  <div class="grid" id="appsList"></div>
 </section>
 
@@ -197,21 +164,19 @@ a{color:#70baff}
  <button class="back" onclick="showPage('details')">← رجوع</button>
  <h2>إتمام طلب الشحن</h2>
  <div class="card">
-  <div class="card-content">
-   <p id="selectedProduct"></p>
-   <p id="selectedPackage"></p>
-   <input id="playerID" placeholder="ID الحساب أو اللاعب">
-   <input id="playerName" placeholder="اسم اللاعب (اختياري)">
-   <select id="paymentMethod">
-    <option value="">اختر طريقة الدفع</option>
-    <option>شام كاش</option>
-    <option>Visa</option>
-    <option>Apple Pay</option>
-    <option>Google Pay</option>
-   </select>
-   <button onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
-   <p class="small">لا تطلب الإدارة كلمة مرور حسابك.</p>
-  </div>
+  <div id="selectedProduct"></div>
+  <div id="selectedPackage"></div>
+  <input id="playerID" placeholder="ID الحساب أو اللاعب">
+  <input id="playerName" placeholder="اسم اللاعب (اختياري)">
+  <select id="paymentMethod">
+   <option value="">اختر طريقة الدفع</option>
+   <option>شام كاش</option>
+   <option>Visa</option>
+   <option>Apple Pay</option>
+   <option>Google Pay</option>
+  </select>
+  <button onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+  <p class="small">لا تطلب الإدارة كلمة مرور حسابك.</p>
  </div>
 </section>
 
@@ -234,56 +199,78 @@ a{color:#70baff}
 
 <footer>
  <div class="logo">ROHAN STORE</div>
- <p>متجر روهان للشحن الإلكتروني</p>
- <p>بإدارة ROHAN 🇸🇾</p>
+ <p>متجر روهان للشحن الإلكتروني 🇸🇾</p>
+ <p>بإدارة ROHAN</p>
  <p class="small">© 2027 جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
-
 const whatsapp="4797283304";
 
 const products=[
-{
- id:"pubg",name:"PUBG MOBILE",type:"game",
- image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700",
- packages:[1,5,10,20]
-},
-{
- id:"freefire",name:"FREE FIRE",type:"game",
- image:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700",
- packages:[1,5,10,20]
-},
-{
- id:"roblox",name:"ROBLOX",type:"game",
- image:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=700",
- packages:[1,5,10,20]
-},
-{
- id:"ml",name:"MOBILE LEGENDS",type:"game",
- image:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=700",
- packages:[1,5,10,20]
-},
-{
- id:"poppo",name:"POPPO LIVE",type:"app",
- image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
- packages:[1,5,10,20]
-},
-{
- id:"taka",name:"TAKA LIVE",type:"app",
- image:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700",
- packages:[1,5,10,20]
-},
-{
- id:"tiktok",name:"TIKTOK",type:"app",
- image:"https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=700",
- packages:[1,5,10,20]
-},
-{
- id:"bigo",name:"BIGO LIVE",type:"app",
- image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
- packages:[1,5,10,20]
-}
+ {
+  id:"pubg",
+  name:"PUBG MOBILE",
+  type:"game",
+  image:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/63/07/78/63077869-bbda-b20c-f27c-9687f9e56b58/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
+  unit:"UC"
+ },
+ {
+  id:"freefire",
+  name:"FREE FIRE",
+  type:"game",
+  image:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",
+  unit:"Diamonds"
+ },
+ {
+  id:"roblox",
+  name:"ROBLOX",
+  type:"game",
+  image:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/d9/fc/b4d9fc91-b318-ab14-4d2c-f6e067afb081/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+  unit:"Robux"
+ },
+ {
+  id:"ml",
+  name:"MOBILE LEGENDS",
+  type:"game",
+  image:"https://is4-ssl.mzstatic.com/image/thumb/Purple126/v4/47/80/c3/4780c384-2b37-f9be-8a36-5831e40f0194/AppIcon-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+  unit:"Diamonds"
+ },
+ {
+  id:"jawaker",
+  name:"JAWAKER جواكر",
+  type:"game",
+  image:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a4/b3/48/a4b34863-90b8-0833-e4f0-f853efd2d2c2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+  unit:"رقائق جواكر"
+ },
+ {
+  id:"poppo",
+  name:"POPPO LIVE",
+  type:"app",
+  image:"https://www.lotkeys.com/uploads/urun_kategoriler/resim-2025-02-12-141718804-7EIN.png.webp",
+  unit:"كوينز"
+ },
+ {
+  id:"taka",
+  name:"TAKA LIVE",
+  type:"app",
+  image:"https://fastly.mwm-storage.mwmcdn.com/raw_files/32b42fc6-e0ed-477f-bf02-3d94f2e99417?format=webp&height=640",
+  unit:"كوينز"
+ },
+ {
+  id:"tiktok",
+  name:"TIKTOK",
+  type:"app",
+  image:"https://cdn.prod.website-files.com/63ef8a924cf911b0dc4e4b23/668667afcae90bbee9a9e482_tiktok-logo.webp",
+  unit:"كوينز"
+ },
+ {
+  id:"bigo",
+  name:"BIGO LIVE",
+  type:"app",
+  image:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/44/68/a94468e5-b154-97bd-c0bd-fd18c7a66eb4/AppIcon-0-0-1x_U007epad-0-0-0-85-220.png/512x512bb.jpg",
+  unit:"Beans"
+ }
 ];
 
 let rate=null;
@@ -300,13 +287,14 @@ function showPage(id){
 function makeCard(p){
  return `
  <div class="card">
-  <img class="product-img" src="${p.image}"
-  alt="${p.name}" loading="lazy">
-  <div class="card-content">
-   <h3>${p.name}</h3>
-   <p class="muted">باقات شحن متعددة</p>
-   <button onclick="openProduct('${p.id}')">عرض الباقات</button>
-  </div>
+  <img class="product-img"
+   src="${p.image}"
+   alt="${p.name}"
+   loading="lazy"
+   onerror="this.onerror=null;this.src='https://placehold.co/300x300/17233d/78b8ff?text=ROHAN'">
+  <h3>${p.name}</h3>
+  <p class="muted">باقات شحن متعددة</p>
+  <button onclick="openProduct('${p.id}')">عرض الباقات</button>
  </div>`;
 }
 
@@ -320,11 +308,18 @@ function renderProducts(){
 
 function filterProducts(element,value){
  const q=value.toLowerCase();
+ const type=element==="gamesList"?"game":"app";
  document.getElementById(element).innerHTML=
  products.filter(p=>
- (element==="gamesList"?p.type==="game":p.type==="app") &&
- p.name.toLowerCase().includes(q)
+  p.type===type&&p.name.toLowerCase().includes(q)
  ).map(makeCard).join("");
+}
+
+function getCoins(product,dollars){
+ if(product.id==="poppo"||product.id==="taka"){
+  return dollars<=9?dollars*9000:dollars*9500;
+ }
+ return null;
 }
 
 function openProduct(id){
@@ -335,54 +330,90 @@ function openProduct(id){
 
  let html=`
  <div class="card">
- <img class="product-img" style="height:220px"
- src="${currentProduct.image}" alt="${currentProduct.name}">
- <div class="card-content">
- <h2>${currentProduct.name}</h2>
- <p>اختر باقة الشحن المناسبة لك</p>
- </div></div>`;
+  <img class="product-img"
+   src="${currentProduct.image}"
+   alt="${currentProduct.name}"
+   onerror="this.onerror=null;this.src='https://placehold.co/300x300/17233d/78b8ff?text=ROHAN'">
+  <h2>${currentProduct.name}</h2>
+  <p>اختر قيمة الشحن بالدولار</p>
+ </div>
 
- currentProduct.packages.forEach(price=>{
-  const syp=rate?Math.round(price*rate).toLocaleString("en-US"):"غير متاح";
-  html+=`
-  <div class="package">
-   <div>
-    <strong>$${price}</strong>
-    <div class="price">${syp} ليرة سورية جديدة</div>
-   </div>
-   <button onclick="choosePackage(${price})">اختيار</button>
-  </div>`;
- });
+ <div class="package">
+  <label>قيمة الشحن بالدولار</label>
+  <select id="dollarAmount" onchange="updatePackagePreview()">
+   ${Array.from({length:199},(_,i)=>i+2)
+    .map(n=>`<option value="${n}">$${n}</option>`).join("")}
+  </select>
+  <div id="packagePreview" class="info preview"></div>
+  <button onclick="choosePackage()">اختيار هذه الباقة</button>
+ </div>`;
 
  document.getElementById("productDetails").innerHTML=html;
+ updatePackagePreview();
  showPage("details");
 }
 
-function choosePackage(price){
- currentPackage=price;
+function updatePackagePreview(){
+ const amount=Number(document.getElementById("dollarAmount").value);
+ const coins=getCoins(currentProduct,amount);
+ const syp=rate?
+  Math.round(amount*rate).toLocaleString("en-US"):"غير متاح";
+
+ let text=`السعر: $${amount}<br>
+ بالليرة السورية الجديدة: ${syp}`;
+
+ if(coins!==null){
+  text+=`<br>عدد الكوينز: ${coins.toLocaleString("en-US")}`;
+  if(amount<=9){
+   text+=`<br><small>كل دولار = 9,000 كوينز</small>`;
+  }else{
+   text+=`<br><small>كل دولار = 9,500 كوينز</small>`;
+  }
+ }else{
+  text+=`<br>نوع الرصيد: ${currentProduct.unit}`;
+  text+=`<br><small>يجب تأكيد كمية الرصيد لهذه الباقة مع الإدارة.</small>`;
+ }
+
+ document.getElementById("packagePreview").innerHTML=text;
+}
+
+function choosePackage(){
+ currentPackage=Number(document.getElementById("dollarAmount").value);
+ const coins=getCoins(currentProduct,currentPackage);
+
  document.getElementById("selectedProduct").innerText=
  "الخدمة: "+currentProduct.name;
 
  document.getElementById("selectedPackage").innerText=
- "الباقة: $"+price+" | "+
- (rate?Math.round(price*rate).toLocaleString("en-US")+" ليرة سورية جديدة":"سعر الصرف غير متاح");
+ "الباقة: $"+currentPackage+
+ (coins!==null?" | "+coins.toLocaleString("en-US")+" كوينز":"")+
+ " | "+(rate?
+ Math.round(currentPackage*rate).toLocaleString("en-US")+" ليرة سورية جديدة":
+ "سعر الصرف غير متاح");
 
  showPage("order");
 }
 
-function goBack(){showPage(previousPage)}
+function goBack(){
+ showPage(previousPage);
+}
 
 async function loadRate(){
  const status=document.getElementById("rateStatus");
  try{
-  const response=await fetch("https://liraty.com/api/v1/latest?city=damascus");
+  const response=await fetch(
+   "https://liraty.com/api/v1/latest?city=damascus"
+  );
   if(!response.ok)throw new Error();
+
   const data=await response.json();
   const usd=data.rates.find(x=>x.code==="USD");
   if(!usd||!usd.buy)throw new Error();
 
   rate=Number(usd.buy);
-  status.innerText="1 دولار = "+rate.toLocaleString("en-US")+" ليرة سورية جديدة";
+  status.innerText=
+   "1 دولار = "+rate.toLocaleString("en-US")+
+   " ليرة سورية جديدة";
  }catch(e){
   status.innerText="تعذر تحميل سعر الصرف حالياً";
  }
@@ -393,10 +424,18 @@ function sendOrder(){
  const name=document.getElementById("playerName").value.trim();
  const payment=document.getElementById("paymentMethod").value;
 
- if(!id){alert("يرجى إدخال ID الحساب");return}
- if(!payment){alert("يرجى اختيار طريقة الدفع");return}
+ if(!id){
+  alert("يرجى إدخال ID الحساب");
+  return;
+ }
+ if(!payment){
+  alert("يرجى اختيار طريقة الدفع");
+  return;
+ }
 
- const syp=rate?Math.round(currentPackage*rate):"غير متاح";
+ const coins=getCoins(currentProduct,currentPackage);
+ const syp=rate?
+  Math.round(currentPackage*rate):"غير متاح";
 
  const message=
  "طلب جديد من ROHAN STORE\n"+
@@ -404,19 +443,20 @@ function sendOrder(){
  "ID الحساب: "+id+"\n"+
  "اسم اللاعب: "+(name||"غير محدد")+"\n"+
  "الباقة: $"+currentPackage+"\n"+
+ (coins!==null?"عدد الكوينز: "+coins+"\n":"")+
  "بالليرة السورية الجديدة: "+syp+"\n"+
  "طريقة الدفع: "+payment;
 
  window.open(
- "https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),
- "_blank"
+  "https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),
+  "_blank"
  );
 }
 
 renderProducts();
 loadRate();
 setInterval(loadRate,300000);
-
 </script>
+
 </body>
 </html>
