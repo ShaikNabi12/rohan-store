@@ -9,37 +9,96 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080e1d;color:#fff;font-family:Arial,sans-serif;line-height:1.7}
-header{background:linear-gradient(120deg,#101e3a,#20205b,#101b32);padding:25px 15px;text-align:center;border-bottom:3px solid #1677ee}
+body{
+ margin:0;background:#080e1d;color:#fff;
+ font-family:Arial,sans-serif;line-height:1.7
+}
+header{
+ background:linear-gradient(120deg,#101e3a,#20205b,#101b32);
+ padding:25px 15px;text-align:center;
+ border-bottom:3px solid #1677ee
+}
 .logo{font-size:32px;font-weight:900;color:#70baff;letter-spacing:2px}
 .subtitle{color:#c5d4ec}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
-button{border:0;border-radius:10px;padding:13px 19px;background:#1677ee;color:white;font-weight:bold;font-size:16px;cursor:pointer}
+nav{
+ display:flex;justify-content:center;gap:9px;
+ flex-wrap:wrap;margin-top:18px
+}
+button{
+ border:0;border-radius:10px;padding:13px 19px;
+ background:#1677ee;color:white;font-weight:bold;
+ font-size:16px;cursor:pointer
+}
 nav button{background:#263653}
 button:hover{filter:brightness(1.15)}
 .container{max-width:1100px;margin:auto;padding:20px}
 .page{display:none}
 .page.active{display:block}
 h2{text-align:center}
-.hero{min-height:250px;border-radius:20px;background:linear-gradient(120deg,#101e3a,#20205b);display:flex;flex-direction:column;justify-content:center;padding:30px;margin:10px 0 25px}
+.hero{
+ min-height:250px;border-radius:20px;
+ background:linear-gradient(120deg,#101e3a,#20205b);
+ display:flex;flex-direction:column;justify-content:center;
+ padding:30px;margin:10px 0 25px
+}
 .hero h1{font-size:32px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.card{background:#16223b;border:1px solid #344766;border-radius:18px;overflow:hidden;text-align:center;padding:15px}
-.product-img{width:145px;height:145px;object-fit:contain;background:white;border-radius:25px;padding:7px;margin:12px auto;display:block}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px
+}
+.card{
+ background:#16223b;border:1px solid #344766;
+ border-radius:18px;overflow:hidden;text-align:center;padding:15px
+}
+.product-img{
+ width:145px;height:145px;object-fit:contain;
+ background:white;border-radius:25px;padding:7px;
+ margin:12px auto;display:block
+}
 .card h3{font-size:19px;margin:8px 0}
 .muted{color:#aebdd4;font-size:14px}
 .card button{width:100%;margin-top:10px;padding:14px}
-.info{background:linear-gradient(135deg,#152a49,#19214a);border:1px solid #344c70;border-radius:16px;padding:20px;text-align:center;margin-top:22px}
-.package{background:#14213a;border:1px solid #304566;border-radius:13px;padding:18px;margin:12px 0}
+.info{
+ background:linear-gradient(135deg,#152a49,#19214a);
+ border:1px solid #344c70;border-radius:16px;
+ padding:20px;text-align:center;margin-top:22px
+}
+.package{
+ background:#14213a;border:1px solid #304566;
+ border-radius:13px;padding:18px;margin:12px 0
+}
 .package button{width:100%;margin-top:15px}
 .price{color:#70baff;font-weight:bold}
-input,select{width:100%;padding:15px;margin:8px 0;border:1px solid #405579;border-radius:10px;background:#0e1930;color:white;font-size:17px}
+input,select{
+ width:100%;padding:15px;margin:8px 0;
+ border:1px solid #405579;border-radius:10px;
+ background:#0e1930;color:white;font-size:17px
+}
 label{display:block;margin-top:10px;font-weight:bold}
 .back{background:#344766;margin-bottom:15px}
 .small{font-size:12px;color:#9eacc3}
-.pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.pay-method{background:#172744;border:1px solid #344766;border-radius:12px;padding:20px;text-align:center}
-footer{text-align:center;padding:30px 15px;margin-top:35px;background:#0e1729;color:#9eacc3}
+
+/* طرق الدفع */
+.pay-methods{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px
+}
+.pay-method{
+ background:#172744;border:1px solid #344766;
+ border-radius:16px;padding:18px 10px;text-align:center
+}
+.pay-method img{
+ width:105px;height:105px;object-fit:contain;
+ background:white;border-radius:16px;padding:8px;
+ display:block;margin:0 auto 12px
+}
+.pay-method strong{display:block;font-size:17px}
+.pay-method p{font-size:12px;color:#aebdd4;margin:5px 0}
+footer{
+ text-align:center;padding:30px 15px;margin-top:35px;
+ background:#0e1729;color:#9eacc3
+}
 .search{margin:15px 0}
 .preview{line-height:2.1;font-size:18px}
 @media(max-width:700px){
@@ -48,7 +107,9 @@ footer{text-align:center;padding:30px 15px;margin-top:35px;background:#0e1729;co
  .hero h1{font-size:26px}
  .container{padding:13px}
 }
-@media(max-width:370px){.grid{grid-template-columns:1fr}}
+@media(max-width:370px){
+ .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -123,32 +184,66 @@ footer{text-align:center;padding:30px 15px;margin-top:35px;background:#0e1729;co
  <div class="card">
   <div id="selectedProduct"></div>
   <div id="selectedPackage"></div>
+
   <input id="playerID" placeholder="ID الحساب أو اللاعب">
   <input id="playerName" placeholder="اسم اللاعب (اختياري)">
+
+  <label>اختر طريقة الدفع</label>
   <select id="paymentMethod">
    <option value="">اختر طريقة الدفع</option>
-   <option>شام كاش</option>
-   <option>Visa</option>
-   <option>Apple Pay</option>
-   <option>Google Pay</option>
+   <option value="شام كاش">شام كاش</option>
+   <option value="ويش موني">ويش موني</option>
+   <option value="محفظة بينانس">محفظة بينانس</option>
   </select>
+
   <button onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
   <p class="small">لا تطلب الإدارة كلمة مرور حسابك.</p>
  </div>
 </section>
 
+<!-- صفحة طرق الدفع -->
 <section id="payment" class="page">
  <button class="back" onclick="showPage('home')">← الرئيسية</button>
  <h2>طرق الدفع 💳</h2>
+
  <div class="pay-methods">
-  <div class="pay-method">🏦<strong>شام كاش</strong></div>
-  <div class="pay-method">💳<strong>Visa</strong></div>
-  <div class="pay-method"><strong>Apple Pay</strong></div>
-  <div class="pay-method">📱<strong>Google Pay</strong></div>
+
+  <div class="pay-method">
+   <img
+    src="https://nabdsyria.tv/uploads/posts/2025-04/1000173968.jpg"
+    alt="شعار شام كاش"
+    onerror="this.onerror=null;this.src='https://placehold.co/200x200/ffffff/17233d?text=SHAM+CASH'">
+   <strong>شام كاش</strong>
+   <p>الدفع عبر محفظة شام كاش</p>
+  </div>
+
+  <div class="pay-method">
+   <img
+    src="https://cdn.brandfetch.io/id2y9QbeKJ/w/959/h/960/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1772812728898"
+    alt="شعار ويش موني"
+    onerror="this.onerror=null;this.src='https://placehold.co/200x200/ffffff/17233d?text=WHISH+MONEY'">
+   <strong>ويش موني</strong>
+   <p>الدفع عبر Whish Money</p>
+  </div>
+
+  <div class="pay-method">
+   <img
+    src="https://www.habergo.com.tr/images/haber/960126.webp"
+    alt="شعار بينانس"
+    onerror="this.onerror=null;this.src='https://placehold.co/200x200/ffffff/17233d?text=BINANCE'">
+   <strong>محفظة بينانس</strong>
+   <p>الدفع عبر Binance Pay</p>
+  </div>
+
  </div>
+
  <div class="info">
-  <p>يتم تأكيد تفاصيل الدفع مع الإدارة قبل تنفيذ الطلب.</p>
-  <p class="small">وسائل الدفع المذكورة ليست بالضرورة مفعّلة إلكترونياً.</p>
+  <h3>معلومات الدفع</h3>
+  <p>اختر طريقة الدفع المناسبة لك عند تقديم الطلب.</p>
+  <p>سترسل الإدارة معلومات التحويل اللازمة لتسديد المبلغ.</p>
+  <p class="small">
+   لا تعتبر العملية مدفوعة إلا بعد التأكد من وصول المبلغ.
+  </p>
  </div>
 </section>
 
@@ -466,9 +561,13 @@ function sendOrder(){
  "العملة: "+(currency==="USD"?"دولار أمريكي":"ليرة سورية جديدة")+"\n"+
  "قيمة الطلب: "+priceText+"\n"+
  coinsText+
- "طريقة الدفع: "+payment;
+ "طريقة الدفع: "+payment+"\n"+
+ "يرجى إرسال تعليمات الدفع.";
 
- window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
+ window.open(
+  "https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),
+  "_blank"
+ );
 }
 
 renderProducts();
