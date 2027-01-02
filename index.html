@@ -4,205 +4,369 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ROHAN STORE</title>
+<meta name="theme-color" content="#080e1d">
+<title>ROHAN STORE | متجر روهان</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080e1d;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 12px;text-align:center;background:linear-gradient(135deg,#102c28,#101d46,#35206b);border-bottom:3px solid #d62828}
-.logo{font-size:30px;font-weight:bold;color:#75bdff}
-.flag{font-size:42px;margin:10px}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+body{
+ margin:0;background:#080e1d;color:#fff;
+ font-family:Arial,sans-serif;line-height:1.7
+}
+header{
+ background:linear-gradient(120deg,#101e3a,#20205b,#101b32);
+ padding:25px 15px 20px;text-align:center;
+ border-bottom:3px solid #1677ee
+}
+.logo{font-size:32px;font-weight:900;color:#70baff;letter-spacing:2px}
+.subtitle{color:#c5d4ec}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+button{
+ border:0;border-radius:10px;padding:12px 19px;
+ background:#1677ee;color:white;font-weight:bold;
+ font-size:15px;cursor:pointer
+}
 nav button{background:#263653}
-.container{max-width:950px;margin:auto;padding:18px}
-h2{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{background:linear-gradient(145deg,#192844,#101b32);border:1px solid #344766;border-radius:17px;padding:17px;text-align:center}
-.brand-icon{height:100px;width:100px;margin:auto auto 12px;border-radius:22px;background:#263653;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:35px;font-weight:bold}
-.brand-icon img{width:100%;height:100%;object-fit:contain;padding:12px}
-button{border:0;border-radius:10px;padding:12px 17px;background:#1677ee;color:white;font-weight:bold;font-size:15px;cursor:pointer}
-button.secondary{background:#344766}
-button:disabled{opacity:.5}
-a{color:#75bdff}
+button:hover{filter:brightness(1.15)}
+.container{max-width:1100px;margin:auto;padding:20px}
 .page{display:none}
 .page.active{display:block}
-.product-detail{text-align:center}
-.package{margin:10px 0;padding:15px;background:#192844;border:1px solid #344766;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.price{color:#75bdff;font-weight:bold}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #52617c;background:#101b32;color:white;font-size:16px}
-.pay{background:#192844;padding:18px;border-radius:15px;text-align:center}
-.pay span{display:inline-block;background:#263653;padding:12px;margin:5px;border-radius:8px}
-.small{font-size:13px;color:#aaa;text-align:center}
-.back{margin-bottom:15px}
-footer{text-align:center;padding:25px;color:#aaa}
-#rateStatus{font-size:13px;color:#b9d8ff;text-align:center;margin-top:10px}
-@media(max-width:450px){.grid{grid-template-columns:1fr}}
+h2{text-align:center}
+.hero{
+ min-height:260px;border-radius:20px;
+ background:linear-gradient(90deg,rgba(5,12,30,.92),rgba(5,12,30,.35)),
+ url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400') center/cover;
+ display:flex;flex-direction:column;justify-content:center;
+ padding:30px;margin:10px 0 25px
+}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:#d9e5fa}
+.section-title{margin:30px 0 18px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.card{
+ background:#14213a;border:1px solid #304566;
+ border-radius:17px;overflow:hidden;text-align:center;
+ transition:.2s
+}
+.card:hover{transform:translateY(-4px);border-color:#388cff}
+.product-img{
+ width:100%;height:165px;object-fit:cover;
+ background:#263653;display:block
+}
+.card-content{padding:15px}
+.card h3{font-size:18px;margin:8px 0}
+.muted{color:#aebdd4;font-size:14px}
+.price{color:#70baff;font-weight:bold}
+.card button{width:100%;margin-top:10px}
+.info{
+ background:linear-gradient(135deg,#152a49,#19214a);
+ border:1px solid #344c70;border-radius:16px;
+ padding:22px;text-align:center;margin-top:25px
+}
+.package{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;padding:15px;
+ background:#14213a;border:1px solid #304566;
+ border-radius:12px;margin:12px 0
+}
+.package button{min-width:115px}
+input,select{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid #405579;border-radius:10px;
+ background:#0e1930;color:white;font-size:16px
+}
+.back{background:#344766;margin-bottom:15px}
+.small{font-size:12px;color:#9eacc3}
+.pay-methods{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.pay-method{
+ background:#172744;border:1px solid #344766;
+ border-radius:12px;padding:20px;text-align:center
+}
+.pay-method strong{display:block;margin-top:8px}
+footer{
+ text-align:center;padding:30px 15px;
+ margin-top:35px;background:#0e1729;color:#9eacc3
+}
+a{color:#70baff}
+.search{margin:15px 0}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .product-img{height:125px}
+ .hero h1{font-size:26px}
+ .container{padding:13px}
+}
+@media(max-width:400px){
+ .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">ROHAN STORE</div>
-<div class="flag">🇸🇾</div>
-<h2>متجر روهان للشحن الإلكتروني</h2>
-<p>الألعاب وبرامج الدردشة والبث المباشر</p>
-<p>بإدارة ROHAN</p>
-<nav>
-<button onclick="showPage('home')">الرئيسية</button>
-<button onclick="showPage('games')">الألعاب</button>
-<button onclick="showPage('apps')">التطبيقات</button>
-<button onclick="showPage('payment')">الدفع</button>
-</nav>
+ <div class="logo">ROHAN STORE</div>
+ <h2>متجر روهان للشحن الإلكتروني 🇸🇾</h2>
+ <p class="subtitle">شحن الألعاب والتطبيقات والبث المباشر</p>
+ <nav>
+  <button onclick="showPage('home')">الرئيسية</button>
+  <button onclick="showPage('games')">الألعاب</button>
+  <button onclick="showPage('apps')">التطبيقات</button>
+  <button onclick="showPage('payment')">طرق الدفع</button>
+ </nav>
 </header>
 
 <main class="container">
 
 <section id="home" class="page active">
-<h2>أهلاً بك في ROHAN STORE</h2>
-<p style="text-align:center">اختر القسم الذي تريد الشحن منه</p>
-<div class="grid">
-<div class="card">
-<div class="brand-icon">🎮</div>
-<h3>الألعاب الإلكترونية</h3>
-<button onclick="showPage('games')">عرض الألعاب</button>
-</div>
-<div class="card">
-<div class="brand-icon">💬</div>
-<h3>التطبيقات والبث المباشر</h3>
-<button onclick="showPage('apps')">عرض التطبيقات</button>
-</div>
-</div>
-<div class="pay" style="margin-top:20px">
-<h3>أسعار بعملتين</h3>
-<p>الدولار الأمريكي والدولار مقابل الليرة السورية الجديدة</p>
-<div id="rateStatus">جارٍ تحميل سعر الصرف...</div>
-</div>
+
+ <div class="hero">
+  <h1>مرحباً بك في ROHAN STORE</h1>
+  <p>عالم الشحن الإلكتروني بين يديك</p>
+  <div>
+   <button onclick="showPage('games')">اكتشف الألعاب</button>
+   <button onclick="showPage('apps')">اكتشف التطبيقات</button>
+  </div>
+ </div>
+
+ <h2 class="section-title">استكشف أقسام المتجر</h2>
+
+ <div class="grid">
+  <div class="card">
+   <img class="product-img"
+   src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"
+   alt="ألعاب إلكترونية">
+   <div class="card-content">
+    <h3>الألعاب الإلكترونية</h3>
+    <button onclick="showPage('games')">تصفح الألعاب</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img class="product-img"
+   src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+   alt="تطبيقات الهاتف">
+   <div class="card-content">
+    <h3>التطبيقات والبث</h3>
+    <button onclick="showPage('apps')">تصفح التطبيقات</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img class="product-img"
+   src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"
+   alt="الدفع الإلكتروني">
+   <div class="card-content">
+    <h3>الدفع الإلكتروني</h3>
+    <button onclick="showPage('payment')">طرق الدفع</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="info">
+  <h2>أسعار الصرف</h2>
+  <h3 id="rateStatus">جارٍ تحميل سعر الصرف...</h3>
+  <p class="small">السعر المعروض استرشادي ويتغير حسب السوق.</p>
+ </div>
+
 </section>
 
 <section id="games" class="page">
-<button class="secondary back" onclick="showPage('home')">← رجوع</button>
-<h2>🎮 الألعاب الإلكترونية</h2>
-<div class="grid" id="gamesList"></div>
+ <button class="back" onclick="showPage('home')">← الرئيسية</button>
+ <h2>الألعاب الإلكترونية 🎮</h2>
+ <input class="search" placeholder="ابحث عن لعبة..." oninput="filterProducts('gamesList',this.value)">
+ <div class="grid" id="gamesList"></div>
 </section>
 
 <section id="apps" class="page">
-<button class="secondary back" onclick="showPage('home')">← رجوع</button>
-<h2>💬 التطبيقات والبث المباشر</h2>
-<div class="grid" id="appsList"></div>
+ <button class="back" onclick="showPage('home')">← الرئيسية</button>
+ <h2>التطبيقات والبث المباشر</h2>
+ <input class="search" placeholder="ابحث عن تطبيق..." oninput="filterProducts('appsList',this.value)">
+ <div class="grid" id="appsList"></div>
 </section>
 
 <section id="details" class="page">
-<button class="secondary back" onclick="goBack()">← رجوع</button>
-<div id="productDetails" class="product-detail"></div>
+ <button class="back" onclick="goBack()">← رجوع</button>
+ <div id="productDetails"></div>
 </section>
 
 <section id="order" class="page">
-<button class="secondary back" onclick="showPage('details')">← رجوع</button>
-<h2>إكمال طلب الشحن</h2>
-<div class="card">
-<p id="selectedProduct"></p>
-<p id="selectedPackage"></p>
-<input id="playerID" placeholder="أدخل ID الحساب أو اللاعب">
-<input id="playerName" placeholder="اسم اللاعب (اختياري)">
-<select id="paymentMethod">
-<option value="">اختر طريقة الدفع</option>
-<option>شام كاش</option>
-<option>Visa</option>
-<option>Apple Pay</option>
-<option>Google Pay</option>
-</select>
-<button onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
-<p class="small">لا ترسل كلمة مرور حسابك. نحتاج فقط إلى ID الشحن.</p>
-</div>
+ <button class="back" onclick="showPage('details')">← رجوع</button>
+ <h2>إتمام طلب الشحن</h2>
+ <div class="card">
+  <div class="card-content">
+   <p id="selectedProduct"></p>
+   <p id="selectedPackage"></p>
+   <input id="playerID" placeholder="ID الحساب أو اللاعب">
+   <input id="playerName" placeholder="اسم اللاعب (اختياري)">
+   <select id="paymentMethod">
+    <option value="">اختر طريقة الدفع</option>
+    <option>شام كاش</option>
+    <option>Visa</option>
+    <option>Apple Pay</option>
+    <option>Google Pay</option>
+   </select>
+   <button onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+   <p class="small">لا تطلب الإدارة كلمة مرور حسابك.</p>
+  </div>
+ </div>
 </section>
 
 <section id="payment" class="page">
-<button class="secondary back" onclick="showPage('home')">← رجوع</button>
-<h2>💳 طرق الدفع</h2>
-<div class="pay">
-<span>شام كاش</span>
-<span>VISA</span>
-<span>Apple Pay</span>
-<span>Google Pay</span>
-<p>يتم تأكيد طريقة الدفع وتفاصيل التحويل مع الإدارة قبل إتمام الطلب.</p>
-</div>
-<p class="small">ظهور وسيلة الدفع لا يعني أنها مفعلة إلكترونيًا بعد.</p>
+ <button class="back" onclick="showPage('home')">← الرئيسية</button>
+ <h2>طرق الدفع 💳</h2>
+ <div class="pay-methods">
+  <div class="pay-method">🏦<strong>شام كاش</strong></div>
+  <div class="pay-method">💳<strong>Visa</strong></div>
+  <div class="pay-method"><strong>Apple Pay</strong></div>
+  <div class="pay-method">📱<strong>Google Pay</strong></div>
+ </div>
+ <div class="info">
+  <p>يتم تأكيد تفاصيل الدفع مع الإدارة قبل تنفيذ الطلب.</p>
+  <p class="small">وسائل الدفع المذكورة ليست بالضرورة مفعّلة إلكترونياً.</p>
+ </div>
 </section>
 
 </main>
 
 <footer>
-© 2026 ROHAN STORE | بإدارة ROHAN 🇸🇾
-<p class="small">أسعار الصرف: <a href="https://liraty.com" target="_blank">Liraty</a></p>
+ <div class="logo">ROHAN STORE</div>
+ <p>متجر روهان للشحن الإلكتروني</p>
+ <p>بإدارة ROHAN 🇸🇾</p>
+ <p class="small">© 2027 جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
-const whatsapp = "4797283304";
 
-/* أسعار تجريبية بالدولار، عدّلها لاحقاً */
-const products = [
-{id:"pubg",name:"PUBG MOBILE",type:"game",logo:"https://cdn.simpleicons.org/pubg",fallback:"PUBG",packages:[1,5,10,20]},
-{id:"freefire",name:"FREE FIRE",type:"game",logo:"https://cdn.simpleicons.org/garena",fallback:"FF",packages:[1,5,10,20]},
-{id:"roblox",name:"ROBLOX",type:"game",logo:"https://cdn.simpleicons.org/roblox",fallback:"R",packages:[1,5,10,20]},
-{id:"ml",name:"MOBILE LEGENDS",type:"game",logo:"https://cdn.simpleicons.org/mobilelegendsbangbang",fallback:"ML",packages:[1,5,10,20]},
-{id:"poppo",name:"POPPO LIVE",type:"app",logo:"",fallback:"POPPO",packages:[1,5,10,20]},
-{id:"taka",name:"TAKA LIVE",type:"app",logo:"",fallback:"TAKA",packages:[1,5,10,20]},
-{id:"tiktok",name:"TIKTOK",type:"app",logo:"https://cdn.simpleicons.org/tiktok",fallback:"TT",packages:[1,5,10,20]},
-{id:"bigo",name:"BIGO LIVE",type:"app",logo:"https://cdn.simpleicons.org/bigo",fallback:"BIGO",packages:[1,5,10,20]}
+const whatsapp="4797283304";
+
+const products=[
+{
+ id:"pubg",name:"PUBG MOBILE",type:"game",
+ image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700",
+ packages:[1,5,10,20]
+},
+{
+ id:"freefire",name:"FREE FIRE",type:"game",
+ image:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700",
+ packages:[1,5,10,20]
+},
+{
+ id:"roblox",name:"ROBLOX",type:"game",
+ image:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=700",
+ packages:[1,5,10,20]
+},
+{
+ id:"ml",name:"MOBILE LEGENDS",type:"game",
+ image:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=700",
+ packages:[1,5,10,20]
+},
+{
+ id:"poppo",name:"POPPO LIVE",type:"app",
+ image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
+ packages:[1,5,10,20]
+},
+{
+ id:"taka",name:"TAKA LIVE",type:"app",
+ image:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700",
+ packages:[1,5,10,20]
+},
+{
+ id:"tiktok",name:"TIKTOK",type:"app",
+ image:"https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=700",
+ packages:[1,5,10,20]
+},
+{
+ id:"bigo",name:"BIGO LIVE",type:"app",
+ image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
+ packages:[1,5,10,20]
+}
 ];
 
-let rate = null;
-let currentProduct = null;
-let currentPackage = null;
-let previousPage = "games";
+let rate=null;
+let currentProduct=null;
+let currentPackage=null;
+let previousPage="games";
 
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);
- if(page) page.classList.add("active");
+ document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
 }
 
 function makeCard(p){
- const logo=p.logo
- ? `<img src="${p.logo}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerText='${p.fallback}'">`
- : p.fallback;
- return `<div class="card">
- <div class="brand-icon">${logo}</div>
- <h3>${p.name}</h3>
- <button onclick="openProduct('${p.id}')">عرض الباقات</button>
+ return `
+ <div class="card">
+  <img class="product-img" src="${p.image}"
+  alt="${p.name}" loading="lazy">
+  <div class="card-content">
+   <h3>${p.name}</h3>
+   <p class="muted">باقات شحن متعددة</p>
+   <button onclick="openProduct('${p.id}')">عرض الباقات</button>
+  </div>
  </div>`;
 }
 
 function renderProducts(){
  document.getElementById("gamesList").innerHTML=
  products.filter(p=>p.type==="game").map(makeCard).join("");
+
  document.getElementById("appsList").innerHTML=
  products.filter(p=>p.type==="app").map(makeCard).join("");
+}
+
+function filterProducts(element,value){
+ const q=value.toLowerCase();
+ document.getElementById(element).innerHTML=
+ products.filter(p=>
+ (element==="gamesList"?p.type==="game":p.type==="app") &&
+ p.name.toLowerCase().includes(q)
+ ).map(makeCard).join("");
 }
 
 function openProduct(id){
  currentProduct=products.find(p=>p.id===id);
  if(!currentProduct)return;
+
  previousPage=currentProduct.type==="game"?"games":"apps";
- let html=`<h2>${currentProduct.name}</h2>
- <p>اختر باقة الشحن المطلوبة</p>`;
+
+ let html=`
+ <div class="card">
+ <img class="product-img" style="height:220px"
+ src="${currentProduct.image}" alt="${currentProduct.name}">
+ <div class="card-content">
+ <h2>${currentProduct.name}</h2>
+ <p>اختر باقة الشحن المناسبة لك</p>
+ </div></div>`;
+
  currentProduct.packages.forEach(price=>{
- const syp=rate ? Math.round(price*rate).toLocaleString("en-US") : "غير متاح";
- html+=`<div class="package">
- <div><b>$${price}</b><br><span class="price">${syp} ل.س جديدة</span></div>
- <button onclick="choosePackage(${price})">اختيار الباقة</button>
- </div>`;
+  const syp=rate?Math.round(price*rate).toLocaleString("en-US"):"غير متاح";
+  html+=`
+  <div class="package">
+   <div>
+    <strong>$${price}</strong>
+    <div class="price">${syp} ليرة سورية جديدة</div>
+   </div>
+   <button onclick="choosePackage(${price})">اختيار</button>
+  </div>`;
  });
- html+=`<p class="small">الأسعار بالدولار، والتحويل إلى الليرة حسب آخر سعر صرف متاح.</p>`;
+
  document.getElementById("productDetails").innerHTML=html;
  showPage("details");
 }
 
 function choosePackage(price){
  currentPackage=price;
- document.getElementById("selectedProduct").innerText="الخدمة: "+currentProduct.name;
+ document.getElementById("selectedProduct").innerText=
+ "الخدمة: "+currentProduct.name;
+
  document.getElementById("selectedPackage").innerText=
- "الباقة: $"+price+" | "+(rate?Math.round(price*rate).toLocaleString("en-US")+" ليرة سورية جديدة":"سعر الصرف غير متاح");
+ "الباقة: $"+price+" | "+
+ (rate?Math.round(price*rate).toLocaleString("en-US")+" ليرة سورية جديدة":"سعر الصرف غير متاح");
+
  showPage("order");
 }
 
@@ -211,16 +375,16 @@ function goBack(){showPage(previousPage)}
 async function loadRate(){
  const status=document.getElementById("rateStatus");
  try{
- const response=await fetch("https://liraty.com/api/v1/latest?city=damascus");
- if(!response.ok)throw new Error("Rate unavailable");
- const data=await response.json();
- const usd=data.rates.find(x=>x.code==="USD");
- if(!usd || !usd.buy)throw new Error("No USD rate");
- rate=Number(usd.buy);
- const updated=new Date(data.updated_at).toLocaleString("ar");
- status.innerHTML=`1 دولار = ${rate.toLocaleString("en-US")} ليرة سورية جديدة<br>آخر تحديث: ${updated}<br>سعر السوق - دمشق`;
+  const response=await fetch("https://liraty.com/api/v1/latest?city=damascus");
+  if(!response.ok)throw new Error();
+  const data=await response.json();
+  const usd=data.rates.find(x=>x.code==="USD");
+  if(!usd||!usd.buy)throw new Error();
+
+  rate=Number(usd.buy);
+  status.innerText="1 دولار = "+rate.toLocaleString("en-US")+" ليرة سورية جديدة";
  }catch(e){
- status.innerText="تعذر جلب سعر الصرف الآن. حاول لاحقاً.";
+  status.innerText="تعذر تحميل سعر الصرف حالياً";
  }
 }
 
@@ -228,9 +392,12 @@ function sendOrder(){
  const id=document.getElementById("playerID").value.trim();
  const name=document.getElementById("playerName").value.trim();
  const payment=document.getElementById("paymentMethod").value;
+
  if(!id){alert("يرجى إدخال ID الحساب");return}
  if(!payment){alert("يرجى اختيار طريقة الدفع");return}
+
  const syp=rate?Math.round(currentPackage*rate):"غير متاح";
+
  const message=
  "طلب جديد من ROHAN STORE\n"+
  "الخدمة: "+currentProduct.name+"\n"+
@@ -238,14 +405,18 @@ function sendOrder(){
  "اسم اللاعب: "+(name||"غير محدد")+"\n"+
  "الباقة: $"+currentPackage+"\n"+
  "بالليرة السورية الجديدة: "+syp+"\n"+
- "طريقة الدفع: "+payment+"\n"+
- "يرجى تأكيد الطلب.";
- window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
+ "طريقة الدفع: "+payment;
+
+ window.open(
+ "https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),
+ "_blank"
+ );
 }
 
 renderProducts();
 loadRate();
 setInterval(loadRate,300000);
+
 </script>
 </body>
 </html>
